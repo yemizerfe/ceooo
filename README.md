@@ -10,12 +10,12 @@ It combines interactive dashboards, AI-assisted insights, and business tools to 
 
 ## Features
 
-- **Executive Dashboard** – Centralized visibility into business activities, performance, and key metrics.
-- **Financial Management** – Interactive financial dashboards for reviewing business financial information.
-- **AI Assistant** – AI-powered assistance for exploring business data and generating insights.
-- **Business Intelligence** – Visual analytics, summaries, and data-driven insights.
-- **Third-Party Integrations** – Connect external business platforms and access integrated information.
-- **Integration Management** – Manage connected applications and monitor their connection status.
+- **Executive Dashboard** - Centralized visibility into business activities, performance, and key metrics.
+- **Financial Management** - Interactive financial dashboards for reviewing business financial information.
+- **AI Assistant** - AI-powered assistance for exploring business data and generating insights.
+- **Business Intelligence** - Visual analytics, summaries, and data-driven insights.
+- **Third-Party Integrations** - Connect external business platforms and access integrated information.
+- **Integration Management** - Manage connected applications and monitor their connection status.
 
 ## Integrations
 
@@ -38,9 +38,9 @@ Integration availability depends on implementation status and provider configura
 | UI & Styling | Tailwind CSS, shadcn/ui |
 | State Management | Zustand |
 | Animations | Framer Motion, GSAP |
-| Backend | Node.js, REST APIs |
+| Backend | Node.js (bun), Express 5, REST APIs |
 | Authentication | OAuth 2.0 |
-| Infrastructure | Docker |
+| Infrastructure | Docker, Kubernetes manifests (`k8s/`) |
 | Database | PostgreSQL, Prisma |
 
 ## Project Structure
@@ -48,7 +48,9 @@ Integration availability depends on implementation status and provider configura
 ```text
 ceooo/
 ├── client/       # Next.js frontend application
-├── server/       # Express backend and API
+├── server/       # Express backend and API (Prisma, bun)
+├── k8s/          # Kubernetes manifests
+├── docker-compose.yml
 └── README.md
 ```
 
@@ -61,6 +63,7 @@ The client and server are maintained as independent applications. The frontend c
 - Docker
 - Docker Compose
 - Git
+- For local runs: bun 1.3+ and Node.js 20+
 
 ### Installation
 
@@ -68,7 +71,7 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/yemizerfe/ceooo.git
-cd ceooo
+cd ceeoo
 ```
 
 ### Environment Configuration
@@ -85,6 +88,23 @@ Before running the application, configure your own:
 - Third-party integration settings
 
 Do not commit `.env` files, API keys, access tokens, or other sensitive configuration.
+
+### Run locally
+
+```bash
+# API (bun 1.3+)
+cd server
+cp .env.example .env        # add database URL, JWT_SECRET, AI and OAuth credentials
+bun install
+bun run migrate
+bun run dev                 # http://localhost:5010 by default
+
+# Web app (second terminal)
+cd client
+cp .env.example .env.local
+npm ci
+npm run dev                 # http://localhost:3000
+```
 
 ### Run with Docker Compose
 
@@ -112,14 +132,26 @@ Stop the application:
 docker compose down
 ```
 
+## Tests and checks
+
+```bash
+cd server
+bun test                    # bun:test unit tests (deployment URLs, credential encryption)
+bun run build               # TypeScript check (tsc --noEmit)
+cd ../client
+NEXT_PUBLIC_API_URL=https://api.example.com npm run build   # production build
+```
+
+CI (`.github/workflows/ci.yml`) runs the server tests and type-check, and the client production build on each push and pull request.
 
 ## Security & Configuration
 
 - Environment files and private credentials are excluded from the repository.
+- Integration credentials stored in the database are encrypted with AES-256-GCM (`server/lib/crypto.ts`).
 - OAuth credentials are configured through provider applications.
 - Database migrations are managed with Prisma.
 - Each deployment uses its own environment configuration.
 
 ## License
 
-This project is currently maintained as a private development project.
+MIT - see [LICENSE](LICENSE).
