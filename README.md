@@ -71,7 +71,7 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/yemizerfe/ceooo.git
-cd ceeoo
+cd ceooo
 ```
 
 ### Environment Configuration
@@ -94,14 +94,14 @@ Do not commit `.env` files, API keys, access tokens, or other sensitive configur
 ```bash
 # API (bun 1.3+)
 cd server
-cp .env.example .env        # add database URL, JWT_SECRET, AI and OAuth credentials
+# create .env and set the database URL, JWT_SECRET, AI and OAuth credentials
 bun install
 bun run migrate
 bun run dev                 # http://localhost:5010 by default
 
 # Web app (second terminal)
 cd client
-cp .env.example .env.local
+# optional: create .env.local to override defaults such as NEXT_PUBLIC_API_URL
 npm ci
 npm run dev                 # http://localhost:3000
 ```
@@ -139,10 +139,11 @@ cd server
 bun test                    # bun:test unit tests (deployment URLs, credential encryption)
 bun run build               # TypeScript check (tsc --noEmit)
 cd ../client
+npm run lint                # ESLint (legacy findings are warnings)
 NEXT_PUBLIC_API_URL=https://api.example.com npm run build   # production build
 ```
 
-CI (`.github/workflows/ci.yml`) runs the server tests and type-check, and the client production build on each push and pull request.
+CI (`.github/workflows/ci.yml`) runs the server tests and type-check, and the client lint and production build on each push and pull request.
 
 ## Security & Configuration
 
