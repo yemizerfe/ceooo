@@ -2,7 +2,7 @@
 
 **AI-Powered Business Management & Executive Workspace**
 
-![CEOOO home page](docs/screenshot.jpg)
+<p align="center"><img src="docs/screenshot.jpg" alt="CEOOO home page" /></p>
 
 [**Live Demo**](https://ceooo-git-main-yemizerfes-projects.vercel.app/)
 
