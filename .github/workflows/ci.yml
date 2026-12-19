@@ -22,7 +22,7 @@ jobs:
       - run: bun run build
 
   client:
-    name: Client build
+    name: Client lint and build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -38,4 +38,5 @@ jobs:
           cache: npm
           cache-dependency-path: client/package-lock.json
       - run: npm ci
+      - run: npm run lint
       - run: npm run build
