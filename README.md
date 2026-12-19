@@ -2,6 +2,8 @@
 
 **AI-Powered Business Management & Executive Workspace**
 
+![CEOOO home page](docs/screenshot.jpg)
+
 [**Live Demo**](https://ceooo-git-main-yemizerfes-projects.vercel.app/)
 
 CEOOO is an executive business management platform designed to bring business operations, financial information, analytics, and third-party integrations into one centralized workspace.
