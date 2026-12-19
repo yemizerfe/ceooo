@@ -11,7 +11,7 @@ bun run prisma:generate
 bun run migrate
 ```
 
-Environment variables are listed in `.env.example`. Copy it to `.env` and fill in real values.
+Create a `.env` file and set the database URL, `JWT_SECRET`, AI and OAuth credentials.
 
 Layout:
 
