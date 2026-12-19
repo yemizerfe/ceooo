@@ -11,10 +11,9 @@ next-env.d.ts
 build/
 dist/
 
-# environment - only the template is committed
+# environment
 .env
 .env.*
-!.env.example
 
 # logs
 logs/
