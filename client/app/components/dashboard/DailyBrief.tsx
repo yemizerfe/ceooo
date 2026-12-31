@@ -9,8 +9,11 @@ import { useAIInsightStore } from "@/store/aiInsightStore";
 import { useAuthStore } from "@/store/authStore";
 
 export function DailyBrief() {
-  const { dailyBrief, fetchDailyBrief, isLoading } = useAIInsightStore();
+  const { dailyBrief, fetchDailyBrief, isLoading, error } = useAIInsightStore();
   const { user } = useAuthStore();
+
+  const rawName = user?.name?.trim() || "";
+  const displayName = rawName && !rawName.includes("@") ? rawName : "";
 
   useEffect(() => {
     fetchDailyBrief();
@@ -56,7 +59,7 @@ export function DailyBrief() {
                   transition={{ duration: 0.6, delay: 0.3 }}
                   className="text-sm text-white/90 mb-2 font-medium tracking-wide"
                 >
-                  {greeting()}, {user?.name || "CEO"}
+                  {greeting()}{displayName ? `, ${displayName}` : ""}
                 </motion.p>
                 <motion.h2 
                   initial={{ opacity: 0, x: -20 }}
@@ -94,6 +97,22 @@ export function DailyBrief() {
                       <span className="text-sm text-white font-semibold">{dailyBrief.recommendedAction}</span>
                     </div>
                   </motion.div>
+                ) : error ? (
+                  <div className="flex flex-wrap gap-4">
+                    <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/15 backdrop-blur-md border border-white/20">
+                      <AlertTriangle className="w-5 h-5 text-white" />
+                      <span className="text-sm text-white font-semibold">
+                        Your AI brief could not be loaded right now.
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => fetchDailyBrief()}
+                      className="px-4 py-3 rounded-xl bg-white text-blue-600 text-sm font-semibold hover:bg-blue-50 transition-colors"
+                    >
+                      Try again
+                    </button>
+                  </div>
                 ) : (
                   <div className="flex flex-wrap gap-4">
                     <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/15 backdrop-blur-md border border-white/20">
