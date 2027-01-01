@@ -13,7 +13,13 @@ export function DailyBrief() {
   const { user } = useAuthStore();
 
   const rawName = user?.name?.trim() || "";
-  const displayName = rawName && !rawName.includes("@") ? rawName : "";
+  const emailPrefix = (user?.email || "").split("@")[0]?.toLowerCase();
+  const displayName =
+    rawName &&
+    !rawName.includes("@") &&
+    rawName.toLowerCase() !== emailPrefix
+      ? rawName
+      : "";
 
   useEffect(() => {
     fetchDailyBrief();
